@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APAG’S STUDENT PORTAL</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #003366; 
+            --bg: #f0f2f5;
+            --white: #ffffff;
+            --accent: #e67e22; /* Màu cam cảnh báo */
+            --success: #27ae60; /* Màu xanh đạt */
+        }
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg); margin: 0; padding: 0; }
+        
+        header { 
+            background-color: var(--primary); 
+            color: white; 
+            text-align: center; 
+            padding: 30px 10px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+        }
+
+        .header-content img {
+            width: 80px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .ten-truong {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        header h1 { margin: 10px 0 0 0; font-size: 1.8rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; }
+
+        /* Khung tìm kiếm */
+        .search-box { 
+            background: var(--white); 
+            max-width: 500px; 
+            margin: -30px auto 30px; 
+            padding: 20px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            text-align: center; 
+        }
+        .search-box input { width: 65%; padding: 12px; border: 1px solid #ddd; border-radius: 30px; outline: none; font-size: 16px; }
+        .search-box button { padding: 12px 20px; background: var(--primary); color: white; border: none; border-radius: 30px; cursor: pointer; font-weight: bold; }
+
+        /* Hiển thị kết quả */
+        .container { max-width: 900px; margin: 0 auto 50px; padding: 0 20px; display: none; }
+        
+        .profile-card { 
+            background: var(--white); 
+            padding: 20px; 
+            border-radius: 12px; 
+            margin-bottom: 20px; 
+            border-left: 8px solid var(--primary); 
+            display: flex; 
+            justify-content: space-around; 
+            flex-wrap: wrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .info-item { text-align: center; margin: 10px; }
+        .info-item span { color: #888; font-size: 0.8rem; display: block; }
+        .info-item strong { font-size: 1.2rem; color: var(--primary); }
+
+        /* Lưới 6 mục tiêu chí */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative; }
+        .card h3 { margin: 0 0 10px 0; font-size: 1.1rem; color: #555; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        
+        /* Trạng thái chữ */
+        .status-val { font-weight: bold; font-size: 1.1rem; }
+        .mau-xanh { color: var(--success); }
+        .mau-cam { color: var(--accent); }
+
+        .loader { display: none; text-align: center; margin: 20px; font-weight: bold; color: var(--primary); }
+        footer { text-align: center; padding: 30px; color: #999; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <img src="logo.png" alt="Logo">
+        <p class="ten-truong">Học viện Hành chính và Quản trị công</p>
+        <h1>APAG’S STUDENT PORTAL</h1>
+    </div>
+</header>
+
+<div class="search-box">
+    <input type="text" id="inputMSSV" placeholder="Nhập MSSV của bạn...">
+    <button onclick="traCuu()">TRA CỨU</button>
+</div>
+
+<div id="loading" class="loader"><i class="fas fa-sync fa-spin"></i> Đang kết nối dữ liệu...</div>
+
+<div class="container" id="ketQuaArea">
+    <div class="profile-card">
+        <div class="info-item"><span>Họ và Tên</span><strong id="hienTen">---</strong></div>
+        <div class="info-item"><span>Mã số sinh viên</span><strong id="hienMSSV">---</strong></div>
+    </div>
+
+    <div class="grid">
+        <div class="card"><h3><i class="fas fa-balance-scale"></i> Đạo đức</h3><div id="muc1" class="status-val">---</div></div>
+        <div class="card"><h3><i class="fas fa-book"></i> Học tập</h3><div id="muc2" class="status-val">---</div></div>
+        <div class="card"><h3><i class="fas fa-running"></i> Thể lực</h3><div id="muc3" class="status-val">---</div></div>
+        <div class="card"><h3><i class="fas fa-heart"></i> Tình nguyện</h3><div id="muc4" class="status-val">---</div></div>
+        <div class="card"><h3><i class="fas fa-globe"></i> Hội nhập</h3><div id="muc5" class="status-val">---</div></div>
+        <div class="card" style="background: var(--primary); color: white;">
+            <h3 style="color: white; border-color: rgba(255,255,255,0.2);">Điểm rèn luyện</h3>
+            <div id="muc6" class="status-val" style="font-size: 1.5rem;">---</div>
+        </div>
+    </div>
+    <div id="ketQuaChung" style="grid-column: 1 / -1; margin-top: 20px; padding: 20px; border-radius: 10px; text-align: center; font-weight: bold; display: none;">
+    <span id="textSV5T" style="font-size: 1.5rem;"></span>
+</div>
+</div>
+
+<footer>&copy; 2026 APAG Student Portal - Học viện Hành chính và Quản trị công</footer>
+
+<script>
+    // THAY LINK CSV CỦA BẠN VÀO ĐÂY
+ const LINK_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTKSDLH6Xg1HFGiBMPcJaDI04thO7Cmdbs64wgGjhOGOZTnC849fni6TWuxlY9pZkOezCnKIFzZm4Re/pub?gid=873723933&single=true&output=csv';
+
+    async function traCuu() {
+        const mssv = document.getElementById('inputMSSV').value.trim();
+        if (!mssv) return alert("Vui lòng nhập mã sinh viên!");
+
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('ketQuaArea').style.display = 'none';
+
+        try {
+            const res = await fetch(LINK_CSV);
+            const data = await res.text();
+            const hang = data.split('\n').map(h => h.split(','));
+            const sv = hang.find(item => item[0].trim() === mssv);
+
+            if (sv) {
+                document.getElementById('hienTen').innerText = sv[1];
+                document.getElementById('hienMSSV').innerText = sv[0];
+                
+                // Hiển thị các mục từ cột 3 đến cột 8 
+hienThi('muc1', sv[2]); // Đạo đức (Cột C)
+hienThi('muc2', diemHocTap); // Học tập (Cột D) 
+hienThi('muc3', sv[4]); // Thể lực (Cột E)
+hienThi('muc4', sv[5]); // Tình nguyện (Cột F) 
+hienThi('muc5', sv[6]); // Hội nhập (Cột G)
+hienThi('muc6', diemRL);    // Điểm rèn luyện (Cột H) 
+
+      
+let box = document.getElementById('ketQuaChung');
+let text = document.getElementById('textSV5T');
+
+// Khai báo lại cho chuẩn thứ tự cột Excel
+const isDaoDuc = sv[2]?.trim() === "Đạt";
+const isHocTap = parseFloat(sv[3]) >= 3.2;
+const isTheLuc = sv[4]?.trim() === "Đạt";
+const isTinhNguyen = sv[5]?.trim() === "Đạt"; 
+const isHoiNhap = sv[6]?.trim() === "Đạt";
+const isDRL = parseFloat(sv[7]) >= 80;
+
+// Lệnh IF 
+if (isDaoDuc && isHocTap && isTheLuc && isTinhNguyen && isHoiNhap && isDRL) {
+    box.style.display = "block";
+    box.style.backgroundColor = "#fff3cd"; // Màu vàng đạt
+    text.innerText = "🌟 CHÚC MỪNG: BẠN ĐẠT DANH HIỆU SINH VIÊN 5 TỐT! 🌟";
+} else {
+    box.style.display = "block";
+    box.style.backgroundColor = "#f8d7da"; // Màu đỏ chưa đạt
+    text.innerText = "Cố gắng hoàn thiện các tiêu chí để đạt danh hiệu nhé!";
+}
+
+                document.getElementById('ketQuaArea').style.display = 'block';
+            } else {
+                alert("Không tìm thấy sinh viên có mã: " + mssv);
+            }
+        } catch (e) {
+            console.error(e);
+            alert("Lỗi kết nối! Bạn hãy thử mở bằng trình duyệt Edge hoặc dùng mạng khác nhé.");
+        } finally {
+            document.getElementById('loading').style.display = 'none';
+        }
+    }
+
+    function hienThi(id, noiDung) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerText = noiDung;
+        // Đổi màu xanh nếu có chữ "Đạt"
+        if (noiDung.includes("Đạt") && !noiDung.includes("Chưa")) {
+            el.style.color = "#27ae60";
+        } else {
+            el.style.color = "#e67e22";
+        }
+    }
+</script>
+
+</body>
+</html>
